@@ -1,0 +1,14 @@
+{
+  "simulation": "executed",
+  "behavioral_assertions": "passed",
+  "source_compilation_python": "passed",
+  "http_api": [
+    "AUTO",
+    "ESTOP",
+    "latched_stop",
+    "reset",
+    "HTML_delivery"
+  ],
+  "browser_rendering": "not validated: execution environment blocked browser startup",
+  "firmware": "not compiled or hardware tested"
+}

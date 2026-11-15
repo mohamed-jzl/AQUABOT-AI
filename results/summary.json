@@ -1,0 +1,108 @@
+{
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.3.5",
+    "sklearn": "1.8.0"
+  },
+  "navigation": {
+    "completed": 7,
+    "total": 7,
+    "finish_time": 380.500000000018,
+    "cross_rmse": 0.1040924345523788,
+    "arrival_errors": [
+      0.9892307692302751,
+      0.9454684775100973,
+      0.9858284235055059,
+      0.945496606628816,
+      0.9858304634789334,
+      0.9454965891247891,
+      0.9858304622735865
+    ]
+  },
+  "ai": {
+    "threshold": {
+      "precision": 1.0,
+      "recall": 0.6085790884718498,
+      "f1": 0.7566666666666667,
+      "fpr": 0.0,
+      "fnr": 0.3914209115281501,
+      "tn": 3627,
+      "fp": 0,
+      "fn": 146,
+      "tp": 227
+    },
+    "isolation_forest": {
+      "precision": 0.36894164193867457,
+      "recall": 1.0,
+      "f1": 0.5390173410404624,
+      "fpr": 0.17590295009649848,
+      "fnr": 0.0,
+      "tn": 2989,
+      "fp": 638,
+      "fn": 0,
+      "tp": 373
+    }
+  },
+  "maps": {
+    "do": {
+      "rmse": 0.3835980064165679,
+      "coverage": 0.7233106757297081
+    },
+    "ph": {
+      "rmse": 0.06938118887129922,
+      "coverage": 0.7233106757297081
+    },
+    "temperature": {
+      "rmse": 0.1929642377399785,
+      "coverage": 0.7233106757297081
+    },
+    "turbidity": {
+      "rmse": 0.8333185447368032,
+      "coverage": 0.7233106757297081
+    }
+  },
+  "robustness": [
+    {
+      "case": "nominal",
+      "completion": 1.0,
+      "cross_rmse": 0.1040924345523788,
+      "missing": 0.011647254575707155
+    },
+    {
+      "case": "gps_1m",
+      "completion": 1.0,
+      "cross_rmse": 1.1286052500368415,
+      "missing": 0.011647254575707155
+    },
+    {
+      "case": "current_0.08",
+      "completion": 1.0,
+      "cross_rmse": 0.13075188494037024,
+      "missing": 0.011647254575707155
+    },
+    {
+      "case": "missing_20pct",
+      "completion": 1.0,
+      "cross_rmse": 0.1040924345523788,
+      "missing": 0.2129783693843594
+    }
+  ],
+  "fault_response_seconds": {
+    "estop": 0.1,
+    "link": 1.0,
+    "battery": 0.1,
+    "obstacle": 0.1
+  },
+  "comparison": {
+    "fixed": {
+      "global": 1.0,
+      "local": 0.15
+    },
+    "mobile": {
+      "global": 1.0,
+      "local": 0.85
+    }
+  },
+  "seed_count": 20,
+  "checks": "5 behavioral assertions passed"
+}
