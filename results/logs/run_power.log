@@ -1,0 +1,19 @@
+PASS T1 panneau STC Pmax = 20 W : Pmp=20.00 W Vmp=18.09 V Imp=1.105 A Voc=21.91 V
+PASS T2 derive thermique plausible (-0,3 a -0,5 %/K) : -0.394 %/K
+PASS T3 P&O > 98 % du vrai MPP : min=0.9997 moy=0.9999
+PASS T4 energie nominale pack = 55,5 Wh : 55.50 Wh
+PASS T5 coulomb counting : 2 A x 1800 s = 1 Ah -> SoC 80 % : SoC=0.8000
+PASS T6 bilan puissance bornes : V*I = P : V=10.803 V I=2.777 A -> 30.0000 W
+Mission V1 : 381 s, P moyenne 22.7 W, E = 2.40 Wh
+Autonomie (100 -> 20 % SoC) : 1.98 h, 19 missions, arret=SoC reserve
+PASS T7 autonomie du meme ordre que le bilan Wh/W : 1.98 h ; bilan simple 0,8*55,5/22.7 = 1.96 h
+P5= 11.0 W -> Pmoy= 12.4 W, autonomie=3.68 h (SoC reserve)
+P5= 22.0 W -> Pmoy= 22.7 W, autonomie=1.98 h (SoC reserve)
+P5= 44.0 W -> Pmoy= 43.3 W, autonomie=1.01 h (SoC reserve)
+P5= 88.0 W -> Pmoy= 84.5 W, autonomie=0.34 h (tension mini)
+clair {'pv_mppt': 72.888, 'chargeur_accepte': 69.243, 'charges': 77.877, 'pertes_r': 0.904, 'ecretee': 0.0, 'energie_chimique': -9.537, 'energie_chimique_ref': -9.512, 'soc_fin': 0.639, 'soc_debut': 0.8, 'soc_min': 0.317, 'coupure_minutes': 0, 'heure_reserve_20pct': None}
+variable {'pv_mppt': 32.67, 'chargeur_accepte': 31.037, 'charges': 74.329, 'pertes_r': 1.22, 'ecretee': 0.0, 'energie_chimique': -44.508, 'energie_chimique_ref': -43.991, 'soc_fin': 0.0, 'soc_debut': 0.8, 'soc_min': 0.0, 'coupure_minutes': 101, 'heure_reserve_20pct': 13.383}
+PASS T8 bilan ferme : chargeur = charges + pertes R + dE chimique : residu = -0.000 Wh sur 69.2 Wh accepte
+PASS T9 energie chimique = integrale OCV(SoC) dQ (chemin independant) : comptage -9.537 Wh contre reference -9.512 Wh
+
+TESTS : 9 / 9 reussis

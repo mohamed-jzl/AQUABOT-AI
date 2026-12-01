@@ -1,0 +1,134 @@
+{
+  "panel": {
+    "rs": 0.4058171082856914,
+    "stc": {
+      "vmp": 18.09431151338332,
+      "imp": 1.1053197567206223,
+      "pmp": 20.000000000000007,
+      "voc": 21.912584568137547,
+      "isc": 1.2479741954705277
+    },
+    "coef_pct_per_K": -0.39430024719768275
+  },
+  "po_efficiency_min": 0.9997297837658966,
+  "po_efficiency_mean": 0.9998847375416797,
+  "mission": {
+    "duree_s": 380.500000000018,
+    "p_moteurs_moy_w": 21.211010192273815,
+    "p_moteurs_max_w": 34.518228194794716,
+    "p_logique_w": 1.4772727272727273,
+    "p_totale_moy_w": 22.688282919546534,
+    "e_mission_wh": 2.3980254585798493,
+    "poussee_moy_n": 3.0098209900386776
+  },
+  "autonomie": {
+    "heures": 1.9821666666690079,
+    "tours_mission": 19,
+    "arret": "SoC reserve",
+    "v_min_sous_charge": 10.11781786842814
+  },
+  "sensibilite_p5": [
+    {
+      "p5_w": 11.0,
+      "p_moy_w": 12.382777823409633,
+      "autonomie_h": 3.6772222222307303,
+      "arret": "SoC reserve"
+    },
+    {
+      "p5_w": 22.0,
+      "p_moy_w": 22.688282919546534,
+      "autonomie_h": 1.9821666666690079,
+      "arret": "SoC reserve"
+    },
+    {
+      "p5_w": 44.0,
+      "p_moy_w": 43.29929311182035,
+      "autonomie_h": 1.0114722222216066,
+      "arret": "SoC reserve"
+    },
+    {
+      "p5_w": 88.0,
+      "p_moy_w": 84.52131349636798,
+      "autonomie_h": 0.3399166666666618,
+      "arret": "tension mini"
+    }
+  ],
+  "journees": {
+    "clair": {
+      "pv_mppt": 72.887606379698,
+      "chargeur_accepte": 69.24322606071294,
+      "charges": 77.8765658390965,
+      "pertes_r": 0.9036205374791669,
+      "ecretee": 1.0567319588816737e-13,
+      "energie_chimique": -9.53696031585893,
+      "energie_chimique_ref": -9.512397733701276,
+      "soc_fin": 0.6390258229471805,
+      "soc_debut": 0.8,
+      "soc_min": 0.3173633886177931,
+      "coupure_minutes": 0,
+      "heure_reserve_20pct": null
+    },
+    "variable": {
+      "pv_mppt": 32.67044566564984,
+      "chargeur_accepte": 31.03692338236728,
+      "charges": 74.32927290523946,
+      "pertes_r": 1.2196375635155092,
+      "ecretee": 8.889639603141631e-14,
+      "energie_chimique": -44.50781628139448,
+      "energie_chimique_ref": -43.99125000000001,
+      "soc_fin": 0.0,
+      "soc_debut": 0.8,
+      "soc_min": 0.0,
+      "coupure_minutes": 101,
+      "heure_reserve_20pct": 13.383333333333333
+    }
+  },
+  "bilan_ferme_residu_wh": -3.794298208958935e-12,
+  "checks": [
+    {
+      "nom": "T1 panneau STC Pmax = 20 W",
+      "ok": true,
+      "detail": "Pmp=20.00 W Vmp=18.09 V Imp=1.105 A Voc=21.91 V"
+    },
+    {
+      "nom": "T2 derive thermique plausible (-0,3 a -0,5 %/K)",
+      "ok": true,
+      "detail": "-0.394 %/K"
+    },
+    {
+      "nom": "T3 P&O > 98 % du vrai MPP",
+      "ok": true,
+      "detail": "min=0.9997 moy=0.9999"
+    },
+    {
+      "nom": "T4 energie nominale pack = 55,5 Wh",
+      "ok": true,
+      "detail": "55.50 Wh"
+    },
+    {
+      "nom": "T5 coulomb counting : 2 A x 1800 s = 1 Ah -> SoC 80 %",
+      "ok": true,
+      "detail": "SoC=0.8000"
+    },
+    {
+      "nom": "T6 bilan puissance bornes : V*I = P",
+      "ok": true,
+      "detail": "V=10.803 V I=2.777 A -> 30.0000 W"
+    },
+    {
+      "nom": "T7 autonomie du meme ordre que le bilan Wh/W",
+      "ok": true,
+      "detail": "1.98 h ; bilan simple 0,8*55,5/22.7 = 1.96 h"
+    },
+    {
+      "nom": "T8 bilan ferme : chargeur = charges + pertes R + dE chimique",
+      "ok": true,
+      "detail": "residu = -0.000 Wh sur 69.2 Wh accepte"
+    },
+    {
+      "nom": "T9 energie chimique = integrale OCV(SoC) dQ (chemin independant)",
+      "ok": true,
+      "detail": "comptage -9.537 Wh contre reference -9.512 Wh"
+    }
+  ]
+}

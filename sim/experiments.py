@@ -10,6 +10,7 @@ from sklearn.ensemble import IsolationForest
 from sklearn.metrics import precision_recall_fscore_support, confusion_matrix
 import sklearn
 from core import Simulation, Sensor, water, idw, threshold, NAMES
+import metrics as M
 OUT=Path('results'); OUT.mkdir(exist_ok=True)
 plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})
 
@@ -91,7 +92,7 @@ fig,ax=plt.subplots(figsize=(8,4)); rates=comp[comp.kind!='normal'].groupby(['ki
 rob=[]
 for case,kw in [('nominal',{}),('gps_1m',{'gps':1.}),('current_0.08',{'current':(.08,0)}),('missing_20pct',{'missing':.2})]:
     s=Simulation(seed=11,**kw);s.run(); n=np.array(s.nav)
-    rob.append(dict(case=case,completion=s.index/len(s.wps),cross_rmse=float(np.sqrt(np.mean(n[:,7]**2))),missing=float(np.isnan(np.array(s.rows)[:,3]).mean())))
+    rob.append(dict(case=case,completion=s.index/len(s.wps),cross_rmse=M.cross_rmse(n,s.wps),cross_rmse_measured=M.cross_rmse_measured(n,s.wps),missing=float(np.isnan(np.array(s.rows)[:,3]).mean())))
 faults={}
 for fault in ['estop','link','battery','obstacle']:
     s=Simulation();s.command('AUTO')
@@ -112,7 +113,7 @@ assert all(v<=1.2 for v in faults.values())
 assert sim.index==len(sim.wps)
 assert np.max(np.abs(nav[:,-2:]))<=5+1e-9
 summary=dict(environment={'python':platform.python_version(),'numpy':np.__version__,'sklearn':sklearn.__version__},
- navigation={'completed':sim.index,'total':len(sim.wps),'finish_time':float(nav[np.where(nav[:,6]==len(sim.wps))[0][0],0]),'cross_rmse':float(np.sqrt(np.mean(nav[:,7]**2))),'arrival_errors':sim.arrivals},
+ navigation={'completed':sim.index,'total':len(sim.wps),'finish_time':float(nav[np.where(nav[:,6]==len(sim.wps))[0][0],0]),'cross_rmse':M.cross_rmse(nav,sim.wps),'cross_rmse_measured':M.cross_rmse_measured(nav,sim.wps),'arrival_errors':sim.arrivals},
  ai=ai,maps=maps,robustness=rob,fault_response_seconds=faults,
  comparison=rates.to_dict(),seed_count=20,checks='5 behavioral assertions passed')
 (OUT/'summary.json').write_text(json.dumps(summary,indent=2))

@@ -1,0 +1,380 @@
+{
+ "version": 1,
+ "author": "AQUABOT AI",
+ "editor": "wokwi",
+ "parts": [
+  {
+   "type": "board-esp32-devkit-c-v4",
+   "id": "esp",
+   "top": 0,
+   "left": 0,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "potDO",
+   "top": -190,
+   "left": -330,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "potPH",
+   "top": -100,
+   "left": -330,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "potTURB",
+   "top": -10,
+   "left": -330,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "potVBAT",
+   "top": 80,
+   "left": -330,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-potentiometer",
+   "id": "potVPV",
+   "top": 170,
+   "left": -330,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "servoL",
+   "top": -200,
+   "left": 200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-servo",
+   "id": "servoR",
+   "top": -110,
+   "left": 200,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-ds18b20",
+   "id": "ds18",
+   "top": -20,
+   "left": 230,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-resistor",
+   "id": "rpu",
+   "top": -40,
+   "left": 290,
+   "attrs": {
+    "value": "4700"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "btnEstop",
+   "top": 80,
+   "left": 230,
+   "attrs": {
+    "color": "red"
+   }
+  },
+  {
+   "type": "wokwi-pushbutton",
+   "id": "btnReset",
+   "top": 150,
+   "left": 230,
+   "attrs": {
+    "color": "green"
+   }
+  },
+  {
+   "type": "wokwi-slide-switch",
+   "id": "swLink",
+   "top": 230,
+   "left": 230,
+   "attrs": {}
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledAuto",
+   "top": 300,
+   "left": 120,
+   "attrs": {
+    "color": "green"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledSafe",
+   "top": 300,
+   "left": 170,
+   "attrs": {
+    "color": "red"
+   }
+  },
+  {
+   "type": "wokwi-led",
+   "id": "ledChg",
+   "top": 300,
+   "left": 220,
+   "attrs": {
+    "color": "yellow"
+   }
+  }
+ ],
+ "connections": [
+  [
+   "esp:TX",
+   "$serialMonitor:RX",
+   "",
+   []
+  ],
+  [
+   "esp:RX",
+   "$serialMonitor:TX",
+   "",
+   []
+  ],
+  [
+   "potDO:SIG",
+   "esp:34",
+   "green",
+   []
+  ],
+  [
+   "potDO:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "potDO:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "potPH:SIG",
+   "esp:35",
+   "green",
+   []
+  ],
+  [
+   "potPH:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "potPH:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "potTURB:SIG",
+   "esp:32",
+   "green",
+   []
+  ],
+  [
+   "potTURB:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "potTURB:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "potVBAT:SIG",
+   "esp:33",
+   "green",
+   []
+  ],
+  [
+   "potVBAT:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "potVBAT:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "potVPV:SIG",
+   "esp:VP",
+   "green",
+   []
+  ],
+  [
+   "potVPV:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "potVPV:GND",
+   "esp:GND.1",
+   "black",
+   []
+  ],
+  [
+   "servoL:PWM",
+   "esp:18",
+   "orange",
+   []
+  ],
+  [
+   "servoL:V+",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "servoL:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "servoR:PWM",
+   "esp:19",
+   "orange",
+   []
+  ],
+  [
+   "servoR:V+",
+   "esp:5V",
+   "red",
+   []
+  ],
+  [
+   "servoR:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "ds18:DQ",
+   "esp:21",
+   "green",
+   []
+  ],
+  [
+   "ds18:VCC",
+   "esp:3V3",
+   "red",
+   []
+  ],
+  [
+   "ds18:GND",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "rpu:1",
+   "ds18:VCC",
+   "red",
+   []
+  ],
+  [
+   "rpu:2",
+   "ds18:DQ",
+   "green",
+   []
+  ],
+  [
+   "btnEstop:1.l",
+   "esp:27",
+   "green",
+   []
+  ],
+  [
+   "btnEstop:2.l",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "btnReset:1.l",
+   "esp:14",
+   "green",
+   []
+  ],
+  [
+   "btnReset:2.l",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "swLink:2",
+   "esp:13",
+   "green",
+   []
+  ],
+  [
+   "swLink:3",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "ledAuto:A",
+   "esp:25",
+   "green",
+   []
+  ],
+  [
+   "ledAuto:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "ledSafe:A",
+   "esp:26",
+   "green",
+   []
+  ],
+  [
+   "ledSafe:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "ledChg:A",
+   "esp:4",
+   "green",
+   []
+  ],
+  [
+   "ledChg:C",
+   "esp:GND.2",
+   "black",
+   []
+  ],
+  [
+   "esp:17",
+   "esp:16",
+   "purple",
+   []
+  ]
+ ],
+ "dependencies": {}
+}

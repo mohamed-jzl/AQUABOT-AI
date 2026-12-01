@@ -1,14 +1,15 @@
 {
   "environment": {
-    "python": "3.12.14",
-    "numpy": "2.3.5",
-    "sklearn": "1.8.0"
+    "python": "3.12.3",
+    "numpy": "2.5.4",
+    "sklearn": "1.9.1"
   },
   "navigation": {
     "completed": 7,
     "total": 7,
     "finish_time": 380.500000000018,
-    "cross_rmse": 0.1040924345523788,
+    "cross_rmse": 0.12495204260199325,
+    "cross_rmse_measured": 0.1307126022438066,
     "arrival_errors": [
       0.9892307692302751,
       0.9454684775100973,
@@ -53,7 +54,7 @@
       "coverage": 0.7233106757297081
     },
     "temperature": {
-      "rmse": 0.1929642377399785,
+      "rmse": 0.19296423773997848,
       "coverage": 0.7233106757297081
     },
     "turbidity": {
@@ -65,25 +66,29 @@
     {
       "case": "nominal",
       "completion": 1.0,
-      "cross_rmse": 0.1040924345523788,
+      "cross_rmse": 0.12495204260199325,
+      "cross_rmse_measured": 0.1307126022438066,
       "missing": 0.011647254575707155
     },
     {
       "case": "gps_1m",
       "completion": 1.0,
-      "cross_rmse": 1.1286052500368415,
+      "cross_rmse": 0.5382101671709291,
+      "cross_rmse_measured": 1.1411841682457344,
       "missing": 0.011647254575707155
     },
     {
       "case": "current_0.08",
       "completion": 1.0,
-      "cross_rmse": 0.13075188494037024,
+      "cross_rmse": 0.15870168454516925,
+      "cross_rmse_measured": 0.16270006641373738,
       "missing": 0.011647254575707155
     },
     {
       "case": "missing_20pct",
       "completion": 1.0,
-      "cross_rmse": 0.1040924345523788,
+      "cross_rmse": 0.12495204260199325,
+      "cross_rmse_measured": 0.1307126022438066,
       "missing": 0.2129783693843594
     }
   ],

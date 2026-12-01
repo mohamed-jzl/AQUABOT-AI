@@ -1,0 +1,18 @@
+ecart max x            = 4.997e-11
+ecart max y            = 4.998e-11
+ecart max psi          = 5.000e-11
+ecart max u            = 4.999e-11
+ecart max r            = 5.000e-11
+ecart max left_N       = 5.000e-11
+ecart max right_N      = 5.000e-11
+ecart max cross_error  = 4.998e-11
+instants d'arrivee aux points (Python vs C++), s :
+  point 0.0: 0.1  0.1
+  point 1.0: 82.3  82.3
+  point 2.0: 98.7  98.7
+  point 3.0: 181.7  181.7
+  point 4.0: 198.1  198.1
+  point 5.0: 281.1  281.1
+  point 6.0: 297.5  297.5
+  point 7.0: 380.5  380.5
+PARITE OK : memes trajectoire et memes poussees
